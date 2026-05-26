@@ -34,7 +34,6 @@ import org.tap4j.model.TestResult;
 import org.tap4j.model.TestSet;
 import org.tap4j.model.Text;
 import org.yaml.snakeyaml.Yaml;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -61,8 +60,7 @@ public class Tap13Parser implements Parser {
     /**
      * Logger.
      */
-    private static final Logger LOGGER = Logger.getLogger(Tap13Parser.class
-            .getCanonicalName());
+    private static final Logger LOGGER = Logger.getLogger(Tap13Parser.class.getCanonicalName());
 
     /**
      * UTF-8 encoding constant.
@@ -81,6 +79,7 @@ public class Tap13Parser implements Parser {
     private StreamStatus state = null;
 
     private int baseIndentation;
+
     /**
      * Decoder used. This is only used when trying to parse something that is
      * encoded (like a raw file or byte stream) and the encoding isn't otherwise
@@ -212,7 +211,7 @@ public class Tap13Parser implements Parser {
      */
     @Override
     public TestSet parseTapStream(String tapStream) {
-        return parseTapStream(CharBuffer.wrap(tapStream));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,22 +219,7 @@ public class Tap13Parser implements Parser {
      */
     @Override
     public TestSet parseFile(File tapFile) {
-        if (null == decoder) {
-            throw new ParserException(
-                "Must have encoding specified if using parseFile");
-        }
-        try (
-                FileInputStream fis = new FileInputStream(tapFile);
-                InputStreamReader isr = new InputStreamReader(fis, decoder)
-                ) {
-            return parseTapStream(isr);
-        } catch (FileNotFoundException e) {
-            throw new ParserException("TAP file not found: " + tapFile, e);
-        } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, String.format("Failed to close file stream: %s", e.getMessage()), e);
-            throw new ParserException(String.format("Failed to close file stream for file %s: %s: ",
-                    tapFile, e.getMessage()), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,21 +227,7 @@ public class Tap13Parser implements Parser {
      */
     @Override
     public TestSet parseTapStream(Readable tapStream) {
-        state = new StreamStatus();
-        baseIndentation = Integer.MAX_VALUE;
-        try (Scanner scanner = new Scanner(tapStream)) {
-            while (scanner.hasNextLine()) {
-                String line = scanner.nextLine();
-                if (line != null && line.length() > 0) {
-                    parseLine(line);
-                }
-            }
-            onFinish();
-        } catch (Exception e) {
-            throw new ParserException(String.format("Error parsing TAP Stream: %s", e.getMessage()), e);
-        }
-
-        return state.getTestSet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,164 +236,7 @@ public class Tap13Parser implements Parser {
      * @param tapLineOrig TAP line
      */
     public void parseLine(String tapLineOrig) {
-
-        // filter out cursor related control sequences ESC[25?l and ESC[25?h
-        String tapLine = tapLineOrig.replaceAll("\u001B\\[\\?25[lh]", "");
-
-        final TapElement tapElement = TapElementFactory.createTapElement(tapLine);
-        final boolean invalidTapElement = tapElement == null;
-
-        final Text text = TapElementFactory.createTextElement(tapLine);
-
-        if (text != null && (invalidTapElement || state.isInYaml())) {
-
-            String trimmedLine = tapLine.trim();
-
-            if (state.isInYaml()) {
-
-                boolean yamlEndMarkReached = trimmedLine.equals("...") && (
-                           tapLine.equals(state.getYamlIndentation() + "...")
-                        || text.getIndentation() < state.getYamlIndentation().length());
-
-                if (yamlEndMarkReached) {
-                    state.setInYaml(false);
-                    parseDiagnostics();
-                } else {
-                    state.getDiagnosticBuffer().append(tapLine);
-                    state.getDiagnosticBuffer().append('\n');
-                }
-            } else {
-                if (trimmedLine.equals("---") && state.getTestSet().getTestResults().size() > 0) {
-                    if (text.getIndentation() < baseIndentation) {
-                        throw new ParserException(String.format("Invalid indentation. Check your TAP Stream. Line: %s",
-                                tapLine));
-                    }
-                    state.setInYaml(true);
-                    state.setYamlIndentation(text.getIndentationString());
-                } else {
-                    state.getTestSet().getTapLines().add(text);
-                    state.setLastParsedElement(text);
-                }
-            }
-            return;
-        }
-
-        if (invalidTapElement) {
-            return;
-        }
-        int indentation = tapElement.getIndentation();
-
-        if (indentation < baseIndentation) {
-            baseIndentation = indentation;
-        }
-
-        StreamStatus prevState = null;
-        if (indentation != state.getIndentationLevel() && enableSubtests) { // indentation changed
-
-            if (indentation > state.getIndentationLevel()) {
-                int prevIndent = state.getIndentationLevel();
-                pushState(indentation); // make room for children
-                if (indentation - prevIndent > 4)
-                    subStack.push(state);
-            } else {
-                // going down
-                if (states.peek().getIndentationLevel() == indentation) {
-                    prevState = state;
-                    state = states.pop();
-                } else {
-                    state = new StreamStatus();
-                    state.setIndentationLevel(indentation);
-                    subStack.push(state);
-                }
-            }
-        }
-
-        if (tapElement instanceof Header) {
-
-            if (state.getTestSet().getHeader() != null) {
-                throw new ParserException("Duplicated TAP Header found.");
-            }
-            if (!state.isFirstLine()) {
-                throw new ParserException(
-                        "Invalid position of TAP Header. It must be the first "
-                                + "element (apart of Comments) in the TAP Stream.");
-            }
-            state.getTestSet().setHeader((Header) tapElement);
-
-        } else if (tapElement instanceof Plan) {
-
-            Plan currentPlan = (Plan) tapElement;
-
-            if (state.getTestSet().getPlan() != null) {
-                if (currentPlan.getInitialTestNumber() != 1 || currentPlan.getLastTestNumber() != 0) {
-                    throw new ParserException("Duplicated TAP Plan found.");
-                }
-            } else {
-                state.getTestSet().setPlan(currentPlan);
-            }
-
-            if (state.getTestSet().getTestResults().size() <= 0
-                    && state.getTestSet().getBailOuts().size() <= 0) {
-                state.setPlanBeforeTestResult(true);
-            }
-
-        } else if (tapElement instanceof TestResult) {
-
-            parseDiagnostics();
-
-            final TestResult testResult = (TestResult) tapElement;
-            if (testResult.getTestNumber() == 0) {
-                if (state.getTestSet().getPlan() != null && !state.isPlanBeforeTestResult()) {
-                    return; // done testing mark
-                }
-                if (state.getTestSet().getPlan() != null &&
-                    state.getTestSet().getPlan().getLastTestNumber() == state.getTestSet().getTestResults().size()) {
-                    return; // done testing mark but plan before test result
-                }
-                testResult.setTestNumber(state.getTestSet().getNextTestNumber());
-            }
-
-            state.getTestSet().addTestResult(testResult);
-
-            if (prevState != null && enableSubtests) {
-                state.getTestSet().getTestResults().get(
-                        state.getTestSet().getNumberOfTestResults() - 1)
-                        .setSubtest(prevState.getTestSet());
-            }
-
-            if (indentation == 0 && enableSubtests) {
-                TestResult currLast = state.getTestSet().getTestResults().get(
-                            state.getTestSet().getNumberOfTestResults() - 1);
-                while (!subStack.empty()) {
-                    StreamStatus nextLevel = subStack.pop();
-                    currLast.setSubtest(nextLevel.getTestSet());
-                    currLast = nextLevel.getTestSet().getTestResults().get(0);
-                }
-            }
-
-        } else if (tapElement instanceof Footer) {
-
-            state.getTestSet().setFooter((Footer) tapElement);
-
-        } else if (tapElement instanceof BailOut) {
-
-            state.getTestSet().addBailOut((BailOut) tapElement);
-
-        } else if (tapElement instanceof Comment) {
-
-            final Comment comment = (Comment) tapElement;
-
-            state.getTestSet().addComment(comment);
-
-            if (state.getLastParsedElement() instanceof TestResult) {
-                ((TestResult) state.getLastParsedElement()).addComment(comment);
-            }
-        }
-
-        state.setFirstLine(false);
-        if (!(tapElement instanceof Comment)) {
-            state.setLastParsedElement(tapElement);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,14 +247,12 @@ public class Tap13Parser implements Parser {
             throw new ParserException("Missing TAP Plan.");
         }
         parseDiagnostics();
-
         while (!states.isEmpty() && state.getIndentationLevel() > baseIndentation) {
             state = states.pop();
         }
     }
 
     /* -- Utility methods --*/
-
     /**
      * <p>
      * Checks if there is any diagnostic information on the diagnostic buffer.
@@ -453,15 +264,12 @@ public class Tap13Parser implements Parser {
     private void parseDiagnostics() {
         // If we found any meta, then process it with SnakeYAML
         if (state.getDiagnosticBuffer().length() > 0) {
-
             if (state.getLastParsedElement() == null) {
                 throw new ParserException("Found diagnostic information without a previous TAP element.");
             }
-
             try {
                 @SuppressWarnings("unchecked")
-                Map<String, Object> metaIterable = (Map<String, Object>) new Yaml()
-                        .load(state.getDiagnosticBuffer().toString());
+                Map<String, Object> metaIterable = (Map<String, Object>) new Yaml().load(state.getDiagnosticBuffer().toString());
                 state.getLastParsedElement().setDiagnostic(metaIterable);
             } catch (Exception ex) {
                 if (this.removeYamlIfCorrupted) {
@@ -469,9 +277,7 @@ public class Tap13Parser implements Parser {
                     metaInfo.put("TAP processing error", "could not parse original diagnostic YAML data");
                     state.getLastParsedElement().setDiagnostic(metaInfo);
                 } else {
-                    throw new ParserException("Error parsing YAML ["
-                            + state.getDiagnosticBuffer().toString() + "]: "
-                            + ex.getMessage(), ex);
+                    throw new ParserException("Error parsing YAML [" + state.getDiagnosticBuffer().toString() + "]: " + ex.getMessage(), ex);
                 }
             }
             this.state.getDiagnosticBuffer().setLength(0);

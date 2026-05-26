@@ -57,6 +57,6 @@ public class BailOut extends TapResult {
      * @return Reason to Bail Out.
      */
     public String getReason() {
-        return this.reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -56,7 +56,6 @@ public class SkipPlan implements Serializable {
      * @return Skip reason.
      */
     public String getReason() {
-        return this.reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

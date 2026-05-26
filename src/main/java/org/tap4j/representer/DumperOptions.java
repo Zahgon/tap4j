@@ -77,83 +77,83 @@ public class DumperOptions {
      * @return the printDiagnostics
      */
     public boolean isPrintDiagnostics() {
-        return printDiagnostics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param printDiagnostics the printDiagnostics to set
      */
     public void setPrintDiagnostics(boolean printDiagnostics) {
-        this.printDiagnostics = printDiagnostics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the printSubtests
      */
     public boolean isPrintSubtests() {
-        return printSubtests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param printSubtests the printSubtests to set
      */
     public void setPrintSubtests(boolean printSubtests) {
-        this.printSubtests = printSubtests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param indent the indent to set
      */
     public void setIndent(int indent) {
-        this.indent = indent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the indent
      */
     public int getIndent() {
-        return indent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param spaces the spaces to set
      */
     public void setSpaces(int spaces) {
-        this.spaces = spaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the spaces
      */
     public int getSpaces() {
-        return spaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param allowEmptyTestPlan the allowEmptyTestPlan to set
      */
     public void setAllowEmptyTestPlan(boolean allowEmptyTestPlan) {
-        this.allowEmptyTestPlan = allowEmptyTestPlan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the allowEmptyTestPlan
      */
     public boolean isAllowEmptyTestPlan() {
-        return allowEmptyTestPlan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the charset
      */
     public String getCharset() {
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param charset the charset to set
      */
     public void setCharset(String charset) {
-        this.charset = charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

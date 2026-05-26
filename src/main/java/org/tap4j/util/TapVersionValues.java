@@ -34,9 +34,21 @@ public enum TapVersionValues {
     /**
      * Valid values.
      */
-    TAP_1(1), TAP_2(2), TAP_3(3), TAP_4(4), TAP_5(5), TAP_6(6), TAP_7(7), TAP_8(8), TAP_9(9), TAP_10(10), TAP_11(11), TAP_12(12), TAP_13(13);
-    //CHECKSTYLE:ON
+    TAP_1(1),
+    TAP_2(2),
+    TAP_3(3),
+    TAP_4(4),
+    TAP_5(5),
+    TAP_6(6),
+    TAP_7(7),
+    TAP_8(8),
+    TAP_9(9),
+    TAP_10(10),
+    TAP_11(11),
+    TAP_12(12),
+    TAP_13(13);
 
+    //CHECKSTYLE:ON
     /**
      * The TAP version.
      */
@@ -57,7 +69,7 @@ public enum TapVersionValues {
      * @return TAP version value
      */
     public Integer getValue() {
-        return this.version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +77,6 @@ public enum TapVersionValues {
      */
     @Override
     public String toString() {
-        return this.version.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

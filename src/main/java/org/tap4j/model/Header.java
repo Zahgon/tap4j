@@ -56,6 +56,6 @@ public class Header extends TapElement {
      * @return The TAP file version.
      */
     public Integer getVersion() {
-        return this.version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

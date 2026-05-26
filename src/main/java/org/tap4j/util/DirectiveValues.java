@@ -35,7 +35,8 @@ public enum DirectiveValues {
     /**
      * Valid values.
      */
-    SKIP("SKIP"), TODO("TODO");
+    SKIP("SKIP"),
+    TODO("TODO");
 
     /**
      * The text of the directive.
@@ -56,7 +57,7 @@ public enum DirectiveValues {
      */
     @Override
     public String toString() {
-        return this.textValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,12 +66,6 @@ public enum DirectiveValues {
      * @return Directive value
      */
     public static DirectiveValues get(String textValue) {
-        if ("skip".equalsIgnoreCase(textValue)) {
-            return DirectiveValues.SKIP;
-        } else if ("todo".equalsIgnoreCase(textValue)) {
-            return DirectiveValues.TODO;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

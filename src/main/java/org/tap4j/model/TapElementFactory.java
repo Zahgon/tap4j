@@ -24,7 +24,6 @@
 package org.tap4j.model;
 
 import java.util.regex.Matcher;
-
 import org.tap4j.util.DirectiveValues;
 import org.tap4j.util.StatusValues;
 
@@ -48,77 +47,7 @@ public final class TapElementFactory {
      * @return a {@link TapElement} created with from the given TAP stream line, or {@code null} if not a valid token
      */
     public static TapElement createTapElement(String tapLine) {
-
-        Matcher m;
-
-        m = Patterns.COMMENT_PATTERN.matcher(tapLine);
-        if (m.matches()) {
-            Comment comment = new Comment(m.group(2), false);
-            comment.indentation = m.group(1).length();
-            return comment;
-        }
-
-        m = Patterns.HEADER_PATTERN.matcher(tapLine);
-        if (m.matches()) {
-            Header header = new Header(Integer.parseInt(m.group(2)));
-            header.indentation = m.group(1).length();
-            addComment(header, m.group(4));
-            return header;
-        }
-
-        m = Patterns.FOOTER_PATTERN.matcher(tapLine);
-        if (m.matches()) {
-            Footer footer = new Footer(m.group(2));
-            addComment(footer, m.group(4));
-            footer.indentation = m.group(1).length();
-            return footer;
-        }
-
-        m = Patterns.PLAN_PATTERN.matcher(tapLine);
-        if (m.matches()) {
-            String skip = m.group(7);
-            String comment = m.group(9);
-            SkipPlan skipPlan = skip != null && skip.trim().length() > 0 ? new SkipPlan(skip) : null;
-            Plan plan = new Plan(Integer.parseInt(m.group(2)), Integer.parseInt(m.group(4)), skipPlan);
-            addComment(plan, comment);
-            plan.indentation = m.group(1).length();
-            return plan;
-        }
-
-        m = Patterns.BAIL_OUT_PATTERN.matcher(tapLine);
-        if (m.matches()) {
-            String reason = m.group(2);
-            String comment = m.group(4);
-            BailOut bailOut = new BailOut(reason);
-            addComment(bailOut, comment);
-            bailOut.indentation = m.group(1).length();
-            return bailOut;
-        }
-
-        m = Patterns.TEST_RESULT_PATTERN.matcher(tapLine);
-        if (m.matches()) {
-            String testNumberText = m.group(3);
-            int testNumber = 0;
-            if (testNumberText != null && !testNumberText.trim().equals("")) {
-                testNumber = Integer.parseInt(testNumberText);
-            }
-            TestResult testResult = new TestResult(StatusValues.get(m.group(2)), testNumber);
-            String comment = m.group(9);
-            if (comment != null && comment.trim().length() > 0) {
-                final Comment c = new Comment(comment, true);
-                testResult.setComment(c);
-                testResult.addComment(c);
-            }
-            testResult.setDescription(m.group(4));
-            DirectiveValues directive = DirectiveValues.get(m.group(6));
-            if (directive != null) {
-                testResult.setDirective(new Directive(directive, m.group(7)));
-            }
-            testResult.indentation = m.group(1).length();
-            return testResult;
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,17 +56,7 @@ public final class TapElementFactory {
      * @return a {@link Text} TAP element
      */
     public static Text createTextElement(String tapLine) {
-
-        Matcher m = Patterns.TEXT_PATTERN.matcher(tapLine);
-
-        if (m.matches()) {
-            Text result = new Text(tapLine);
-            result.setIndentationString(m.group(1));
-            result.indentation = m.group(1).length();
-            return result;
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,8 +65,6 @@ public final class TapElementFactory {
      * @param comment a comment
      */
     public static void addComment(TapElement element, String comment) {
-        if (comment != null && comment.trim().length() > 0) {
-            element.setComment(new Comment(comment, true));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

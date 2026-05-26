@@ -60,7 +60,7 @@ public class TapElement implements Serializable {
      * @return Indentation in the original stream
      */
     public int getIndentation() {
-        return indentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +68,7 @@ public class TapElement implements Serializable {
      * @return the YAML diagnostic as a map
      */
     public Map<String, Object> getDiagnostic() {
-        return this.diagnostic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,20 +76,20 @@ public class TapElement implements Serializable {
      * @param diagnostic TAP element YAML diagnostic map
      */
     public void setDiagnostic(Map<String, Object> diagnostic) {
-        this.diagnostic = diagnostic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param comment Comment.
      */
     public void setComment(Comment comment) {
-        this.comment = comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Comment.
      */
     public Comment getComment() {
-        return this.comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

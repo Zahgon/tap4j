@@ -27,7 +27,6 @@ import org.tap4j.representer.DumperOptions;
 import org.tap4j.representer.Tap13Representer;
 import org.tap4j.representer.TapJunitRepresenter;
 
-
 /**
  * Factory class to produce TAP Producers.
  *
@@ -48,7 +47,7 @@ public final class TapProducerFactory {
      * @return TapProducer
      */
     public static TapProducer makeTap13Producer() {
-        return new TapProducer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,9 +56,7 @@ public final class TapProducerFactory {
      * @return TapProducer
      */
     public static TapProducer makeTap13YamlProducer() {
-        DumperOptions options = new DumperOptions();
-        options.setPrintDiagnostics(true);
-        return new TapProducer(new Tap13Representer(options));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +66,7 @@ public final class TapProducerFactory {
      * @return TapProducer
      */
     public static TapProducer makeTap13YamlProducer(DumperOptions options) {
-        return new TapProducer(new Tap13Representer(options));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,6 +76,6 @@ public final class TapProducerFactory {
      * @return TapProducer
      */
     public static TapProducer makeTapJunitProducer(String name) {
-        return new TapProducer(new TapJunitRepresenter(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

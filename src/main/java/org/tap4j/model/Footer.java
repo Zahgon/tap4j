@@ -69,6 +69,6 @@ public class Footer extends TapElement {
      * @return Footer's text.
      */
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

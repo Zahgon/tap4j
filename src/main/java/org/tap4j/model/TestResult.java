@@ -25,7 +25,6 @@ package org.tap4j.model;
 
 import java.util.LinkedList;
 import java.util.List;
-
 import org.tap4j.util.StatusValues;
 
 /**
@@ -98,84 +97,84 @@ public class TestResult extends TapResult {
      * @return Status of the test.
      */
     public StatusValues getStatus() {
-        return this.status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param status Status of the test.
      */
     public void setStatus(StatusValues status) {
-        this.status = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Test Number.
      */
     public Integer getTestNumber() {
-        return this.testNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param testNumber Test Number.
      */
     public void setTestNumber(Integer testNumber) {
-        this.testNumber = testNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Test description.
      */
     public String getDescription() {
-        return this.description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param description Test description.
      */
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Optional Directive.
      */
     public Directive getDirective() {
-        return this.directive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param directive Optional Directive.
      */
     public void setDirective(Directive directive) {
-        this.directive = directive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the subtest
      */
     public TestSet getSubtest() {
-        return subtest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param subtest the subtest to set
      */
     public void setSubtest(TestSet subtest) {
-        this.subtest = subtest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return The comments for this Test Result.
      */
     public List<Comment> getComments() {
-        return this.comments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param comments list of comments for this Test Result.
      */
     public void setComments(List<Comment> comments) {
-        this.comments = comments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +183,6 @@ public class TestResult extends TapResult {
      * @param comment comment for this Test Result.
      */
     public void addComment(Comment comment) {
-        this.comments.add(comment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

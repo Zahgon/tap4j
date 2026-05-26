@@ -24,7 +24,6 @@
 package org.tap4j.model;
 
 import java.io.Serializable;
-
 import org.tap4j.util.DirectiveValues;
 
 /**
@@ -65,14 +64,13 @@ public class Directive implements Serializable {
      * @return Directive Value.
      */
     public DirectiveValues getDirectiveValue() {
-        return this.directiveValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Reason for the directive.
      */
     public String getReason() {
-        return this.reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

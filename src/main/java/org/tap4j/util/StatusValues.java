@@ -34,7 +34,8 @@ public enum StatusValues {
     /**
      * Valid values.
      */
-    OK("ok"), NOT_OK("not ok");
+    OK("ok"),
+    NOT_OK("not ok");
 
     /**
      * Status value.
@@ -55,7 +56,7 @@ public enum StatusValues {
      */
     @Override
     public String toString() {
-        return this.textValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,13 +65,6 @@ public enum StatusValues {
      * @return Status value
      */
     public static StatusValues get(String textValue) {
-        if ("ok".equals(textValue)) {
-            return StatusValues.OK;
-        }
-        if ("not ok".equals(textValue)) {
-            return StatusValues.NOT_OK;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

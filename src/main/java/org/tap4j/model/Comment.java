@@ -70,21 +70,20 @@ public class Comment extends TapElement {
      * @return Comment text.
      */
     public String getText() {
-        return this.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the inline
      */
     public boolean isInline() {
-        return inline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param inline the inline to set
      */
     public void setInline(boolean inline) {
-        this.inline = inline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

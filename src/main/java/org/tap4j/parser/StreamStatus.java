@@ -70,7 +70,6 @@ public class StreamStatus {
      */
     private String yamlIndentation = "";
 
-
     /**
      * Diagnostics buffer.
      */
@@ -92,111 +91,111 @@ public class StreamStatus {
      * @return if is first line
      */
     public boolean isFirstLine() {
-        return firstLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param firstLine is first line value
      */
     public void setFirstLine(boolean firstLine) {
-        this.firstLine = firstLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the planBeforeTestResult
      */
     public boolean isPlanBeforeTestResult() {
-        return planBeforeTestResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param planBeforeTestResult the planBeforeTestResult to set
      */
     public void setPlanBeforeTestResult(boolean planBeforeTestResult) {
-        this.planBeforeTestResult = planBeforeTestResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the lastLine
      */
     public String getLastLine() {
-        return lastLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param lastLine the lastLine to set
      */
     public void setLastLine(String lastLine) {
-        this.lastLine = lastLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the lastParsedElement
      */
     public TapElement getLastParsedElement() {
-        return lastParsedElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param lastParsedElement the lastParsedElement to set
      */
     public void setLastParsedElement(TapElement lastParsedElement) {
-        this.lastParsedElement = lastParsedElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the baseIndentationLevel
      */
     public int getIndentationLevel() {
-        return indentationLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param indentationLevel the baseIndentationLevel to set
      */
     public void setIndentationLevel(int indentationLevel) {
-        this.indentationLevel = indentationLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the currentlyInYaml
      */
     public boolean isInYaml() {
-        return currentlyInYaml;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param currentlyInYaml the currentlyInYaml to set
      */
     public void setInYaml(boolean currentlyInYaml) {
-        this.currentlyInYaml = currentlyInYaml;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the diagnosticBuffer
      */
     public StringBuilder getDiagnosticBuffer() {
-        return diagnosticBuffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the testSet
      */
     public TestSet getTestSet() {
-        return testSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the yamlIndentation
      */
     public String getYamlIndentation() {
-        return yamlIndentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param yamlIndentation the yamlIndentation to set
      */
     public void setYamlIndentation(String yamlIndentation) {
-        this.yamlIndentation = yamlIndentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

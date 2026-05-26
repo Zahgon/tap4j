@@ -24,7 +24,6 @@
 package org.tap4j.consumer;
 
 import java.io.File;
-
 import org.tap4j.model.TestSet;
 import org.tap4j.parser.Parser;
 import org.tap4j.parser.ParserException;
@@ -70,7 +69,7 @@ public class TapConsumerImpl implements TapConsumer {
      */
     @Override
     public TestSet getTestSet() {
-        return this.testSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,13 +77,7 @@ public class TapConsumerImpl implements TapConsumer {
      */
     @Override
     public TestSet load(File file) {
-        try {
-            this.testSet = this.parser.parseFile(file);
-        } catch (ParserException e) {
-            throw new TapConsumerException("Failed to parse file " + file
-                                            + ": " + e.getMessage(), e);
-        }
-        return this.testSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,13 +85,7 @@ public class TapConsumerImpl implements TapConsumer {
      */
     @Override
     public TestSet load(Readable tapStream) {
-        try {
-            this.testSet = this.parser.parseTapStream(tapStream);
-        } catch (ParserException e) {
-            throw new TapConsumerException("Failed to parse TAP Stream "
-                                            + tapStream + ": " + e.getMessage(), e);
-        }
-        return this.testSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,13 +93,7 @@ public class TapConsumerImpl implements TapConsumer {
      */
     @Override
     public TestSet load(String tapStream) {
-        try {
-            this.testSet = this.parser.parseTapStream(tapStream);
-        } catch (ParserException e) {
-            throw new TapConsumerException("Failed to parse TAP Stream "
-                                            + tapStream + ": " + e.getMessage(), e);
-        }
-        return this.testSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +101,6 @@ public class TapConsumerImpl implements TapConsumer {
      */
     @Override
     public Parser getParser() {
-        return this.parser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

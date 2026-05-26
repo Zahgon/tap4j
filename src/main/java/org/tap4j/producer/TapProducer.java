@@ -29,7 +29,6 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.Charset;
-
 import org.tap4j.model.TestSet;
 import org.tap4j.representer.Representer;
 import org.tap4j.representer.RepresenterException;
@@ -69,11 +68,7 @@ public class TapProducer implements Producer {
      */
     @Override
     public String dump(TestSet testSet) {
-        try {
-            return this.representer.representData(testSet);
-        } catch (RepresenterException re) {
-            throw new ProducerException(String.format("Failed to produce test set dump: %s", re.getMessage()), re);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,15 +76,7 @@ public class TapProducer implements Producer {
      */
     @Override
     public void dump(TestSet testSet, Writer writer) {
-        String tapStream;
-        try {
-            tapStream = this.dump(testSet);
-            writer.append(tapStream);
-        } catch (RepresenterException re) {
-            throw new ProducerException(String.format("Failed to dump Test Set to writer: %s", re.getMessage()), re);
-        } catch (IOException e) {
-            throw new ProducerException(String.format("Failed to dump TAP Stream: %s", e.getMessage()), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,18 +84,7 @@ public class TapProducer implements Producer {
      */
     @Override
     public void dump(TestSet testSet, File output) {
-        Charset charset;
-        if (representer instanceof Tap13Representer) {
-            charset = Charset.forName(((Tap13Representer) representer).getOptions().getCharset());
-        } else {
-            charset = Charset.defaultCharset();
-        }
-
-        try (FileOutputStream outputStream = new FileOutputStream(output); OutputStreamWriter writer = new OutputStreamWriter(outputStream, charset.newEncoder())) {
-            this.dump(testSet, writer);
-        } catch (IOException e) {
-            throw new ProducerException(String.format("Failed to dump TAP Stream: %s", e.getMessage()), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +92,6 @@ public class TapProducer implements Producer {
      */
     @Override
     public Representer getRepresenter() {
-        return this.representer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

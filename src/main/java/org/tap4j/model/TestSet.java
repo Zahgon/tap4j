@@ -26,7 +26,6 @@ package org.tap4j.model;
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
-
 import org.tap4j.util.StatusValues;
 
 /**
@@ -88,28 +87,28 @@ public class TestSet implements Serializable {
      * @return TAP Header.
      */
     public Header getHeader() {
-        return this.header;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param header TAP Header.
      */
     public void setHeader(Header header) {
-        this.header = header;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return TAP Plan.
      */
     public Plan getPlan() {
-        return this.plan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param plan TAP Plan.
      */
     public void setPlan(Plan plan) {
-        this.plan = plan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,35 +116,35 @@ public class TestSet implements Serializable {
      *         BailOut.
      */
     public List<TapElement> getTapLines() {
-        return tapLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return List of Test Results.
      */
     public List<TestResult> getTestResults() {
-        return this.testResults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Next test number.
      */
     public int getNextTestNumber() {
-        return this.testResults.size() + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return List of Bail Outs.
      */
     public List<BailOut> getBailOuts() {
-        return this.bailOuts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return List of Comments.
      */
     public List<Comment> getComments() {
-        return this.comments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +154,7 @@ public class TestSet implements Serializable {
      * @return True if the TAP Line could be added into the list successfully.
      */
     public boolean addTapLine(TapResult tapLine) {
-        return this.tapLines.add(tapLine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,12 +166,7 @@ public class TestSet implements Serializable {
      * @return Whether could add to TestResult list or not.
      */
     public boolean addTestResult(TestResult testResult) {
-        if (testResult.getTestNumber() == null
-                || testResult.getTestNumber() <= 0) {
-            testResult.setTestNumber(this.testResults.size() + 1);
-        }
-        this.testResults.add(testResult);
-        return this.tapLines.add(testResult);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,8 +174,7 @@ public class TestSet implements Serializable {
      * @return Whether could add to BailOut list or not.
      */
     public boolean addBailOut(BailOut bailOut) {
-        this.bailOuts.add(bailOut);
-        return this.tapLines.add(bailOut);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,8 +182,7 @@ public class TestSet implements Serializable {
      * @return True if could successfully add the comment.
      */
     public boolean addComment(Comment comment) {
-        comments.add(comment);
-        return tapLines.add(comment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,7 +192,7 @@ public class TestSet implements Serializable {
      * @return True if could successfully remove the TAP Line from the list.
      */
     protected boolean removeTapLine(TapResult tapLine) {
-        return this.tapLines.remove(tapLine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,12 +202,7 @@ public class TestSet implements Serializable {
      * @return True if could successfully remove the Test Result from the list.
      */
     public boolean removeTestResult(TestResult testResult) {
-        boolean flag = false;
-        if (this.tapLines.remove(testResult)) {
-            this.testResults.remove(testResult);
-            flag = true;
-        }
-        return flag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,12 +212,7 @@ public class TestSet implements Serializable {
      * @return True if could successfully remove the Bail Out from the list.
      */
     public boolean removeBailOut(BailOut bailOut) {
-        boolean flag = false;
-        if (this.tapLines.remove(bailOut)) {
-            this.bailOuts.remove(bailOut);
-            flag = true;
-        }
-        return flag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,12 +222,7 @@ public class TestSet implements Serializable {
      * @return True if could successfully remove the Comment from the list.
      */
     public boolean removeComment(Comment comment) {
-        boolean flag = false;
-        if (this.tapLines.remove(comment)) {
-            this.comments.remove(comment);
-            flag = true;
-        }
-        return flag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,42 +230,42 @@ public class TestSet implements Serializable {
      *         Comments (the footer is not included).
      */
     public int getNumberOfTapLines() {
-        return this.tapLines.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Number of Test Results.
      */
     public int getNumberOfTestResults() {
-        return this.testResults.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Number of Bail Outs.
      */
     public int getNumberOfBailOuts() {
-        return this.bailOuts.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Number of Comments.
      */
     public int getNumberOfComments() {
-        return this.comments.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Footer
      */
     public Footer getFooter() {
-        return this.footer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param footer Footer
      */
     public void setFooter(Footer footer) {
-        this.footer = footer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,16 +273,7 @@ public class TestSet implements Serializable {
      *         <code>false</code> otherwise.
      */
     public boolean hasBailOut() {
-        boolean isBailOut = false;
-
-        for (TapElement tapLine : tapLines) {
-            if (tapLine instanceof BailOut) {
-                isBailOut = true;
-                break;
-            }
-        }
-
-        return isBailOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,16 +281,7 @@ public class TestSet implements Serializable {
      *         otherwise.
      */
     public Boolean containsOk() {
-        boolean containsOk = false;
-
-        for (TestResult testResult : this.testResults) {
-            if (testResult.getStatus().equals(StatusValues.OK)) {
-                containsOk = true;
-                break;
-            }
-        }
-
-        return containsOk;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,16 +289,7 @@ public class TestSet implements Serializable {
      *         <code>false</code> otherwise.
      */
     public Boolean containsNotOk() {
-        boolean containsNotOk = false;
-
-        for (TestResult testResult : this.testResults) {
-            if (testResult.getStatus().equals(StatusValues.NOT_OK)) {
-                containsNotOk = true;
-                break;
-            }
-        }
-
-        return containsNotOk;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,7 +297,7 @@ public class TestSet implements Serializable {
      *         otherwise.
      */
     public Boolean containsBailOut() {
-        return this.bailOuts.size() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,14 +305,6 @@ public class TestSet implements Serializable {
      * @return Test Result with given number.
      */
     public TestResult getTestResult(Integer testNumber) {
-        TestResult foundTestResult = null;
-        for (TestResult testResult : this.testResults) {
-            if (testResult.getTestNumber().equals(testNumber)) {
-                foundTestResult = testResult;
-                break;
-            }
-        }
-        return foundTestResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

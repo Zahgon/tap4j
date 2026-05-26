@@ -45,7 +45,7 @@ public final class TapConsumerFactory {
      * @return TAP Consumer.
      */
     public static TapConsumer makeTap13Consumer() {
-        return new TapConsumerImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +54,7 @@ public final class TapConsumerFactory {
      * @return TAP Consumer with YAML support.
      */
     public static TapConsumer makeTap13YamlConsumer() {
-        return new TapConsumerImpl(new Tap13Parser(true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +63,6 @@ public final class TapConsumerFactory {
      * @return TAP Consumer with YAML support.
      */
     public static TapConsumer makeTap13YamlConsumerWithoutSubtests() {
-        return new TapConsumerImpl(new Tap13Parser(false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

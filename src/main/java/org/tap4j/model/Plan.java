@@ -50,7 +50,6 @@ public class Plan extends TapElement {
     /**
      * TAP Plan last test number.
      */
-
     private final Integer lastTestNumber;
 
     /**
@@ -118,28 +117,28 @@ public class Plan extends TapElement {
      * @return Initial test number.
      */
     public Integer getInitialTestNumber() {
-        return this.initialTestNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Last test number.
      */
     public Integer getLastTestNumber() {
-        return this.lastTestNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Flag used to indicate whether skip all tests or not.
      */
     public Boolean isSkip() {
-        return this.skip != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return Plan Skip with reason.
      */
     public SkipPlan getSkip() {
-        return this.skip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,20 +147,20 @@ public class Plan extends TapElement {
      * @param skip Plan Skip.
      */
     public void setSkip(SkipPlan skip) {
-        this.skip = skip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the subtest
      */
     public TestSet getSubtest() {
-        return subtest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param subtest the subtest to set
      */
     public void setSubtest(TestSet subtest) {
-        this.subtest = subtest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

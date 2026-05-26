@@ -61,21 +61,20 @@ public class Text extends TapResult {
      * @return Value of the String.
      */
     public String getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the indentation string
      */
     public String getIndentationString() {
-        return indentationString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param indentationString the new indentation string
      */
     public void setIndentationString(String indentationString) {
-        this.indentationString = indentationString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -27,7 +27,6 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.List;
 import java.util.Map;
-
 import org.tap4j.model.BailOut;
 import org.tap4j.model.Comment;
 import org.tap4j.model.Footer;
@@ -89,22 +88,14 @@ public class Tap13Representer implements Representer {
      * @return the options
      */
     public org.tap4j.representer.DumperOptions getOptions() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@inheritDoc}
      */
     public String representData(TestSet testSet) {
-        StringWriter sw = new StringWriter();
-        PrintWriter pw = new PrintWriter(sw);
-        printHeader(pw, testSet.getHeader());
-        printPlan(pw, testSet.getPlan());
-        for (TapElement tapLine : testSet.getTapLines()) {
-            printTapLine(pw, tapLine);
-        }
-        printFooter(pw, testSet.getFooter());
-        return sw.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,14 +103,7 @@ public class Tap13Representer implements Representer {
      * @param tapResult TAP test result
      */
     protected void printTapLine(PrintWriter pw, TapElement tapResult) {
-        if (tapResult instanceof BailOut) {
-            printBailOut(pw, (BailOut) tapResult);
-        } else if (tapResult instanceof Comment) {
-            printComment(pw, (Comment) tapResult);
-            pw.append(LINE_SEPARATOR);
-        } else if (tapResult instanceof TestResult) {
-            printTestResult(pw, (TestResult) tapResult);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,39 +111,7 @@ public class Tap13Representer implements Representer {
      * @param testResult TAP test result
      */
     protected void printTestResult(PrintWriter pw, TestResult testResult) {
-        if (testResult.getSubtest() != null) {
-            int indent = this.options.getIndent();
-            int spaces = this.options.getSpaces();
-            this.options.setIndent(indent + spaces);
-            pw.append(this.representData(testResult.getSubtest()));
-            this.options.setIndent(indent);
-        }
-        printFiller(pw);
-        pw.append(testResult.getStatus().toString());
-        pw.append(String.valueOf(' ')).append(Integer.toString(testResult.getTestNumber()));
-        if (testResult.getDescription() != null && testResult.getDescription().trim().length() > 0) {
-            pw.append(String.valueOf(' ')).append(testResult.getDescription());
-        }
-        if (testResult.getDirective() != null) {
-            pw.append(" # ").append(testResult.getDirective().getDirectiveValue().toString());
-            String reason = testResult.getDirective().getReason();
-            if (reason != null && reason.trim().length() > 0) {
-                pw.append(String.valueOf(' ')).append(testResult.getDirective().getReason());
-            }
-        }
-        List<Comment> comments = testResult.getComments();
-        if (comments.size() > 0) {
-            for (Comment comment : comments) {
-                if (comment.isInline()) {
-                    pw.append(' ');
-                } else {
-                    pw.append(LINE_SEPARATOR);
-                }
-                printComment(pw, comment);
-            }
-        }
-        printDiagnostic(pw, testResult);
-        pw.append(LINE_SEPARATOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,17 +119,7 @@ public class Tap13Representer implements Representer {
      * @param bailOut Bail Out!
      */
     protected void printBailOut(PrintWriter pw, BailOut bailOut) {
-        printFiller(pw);
-        pw.append("Bail out!");
-        if (bailOut.getReason() != null) {
-            pw.append(String.valueOf(' ')).append(bailOut.getReason());
-        }
-        if (bailOut.getComment() != null) {
-            pw.append(' ');
-            printComment(pw, bailOut.getComment());
-        }
-        printDiagnostic(pw, bailOut);
-        pw.append(LINE_SEPARATOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,16 +127,7 @@ public class Tap13Representer implements Representer {
      * @param footer Footer
      */
     protected void printFooter(PrintWriter pw, Footer footer) {
-        if (footer != null) {
-            printFiller(pw);
-            pw.append("TAP ").append(footer.getText());
-            if (footer.getComment() != null) {
-                pw.append(' ');
-                printComment(pw, footer.getComment());
-            }
-            printDiagnostic(pw, footer);
-            pw.append(LINE_SEPARATOR);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,24 +135,7 @@ public class Tap13Representer implements Representer {
      * @param plan Plan
      */
     protected void printPlan(PrintWriter pw, Plan plan) {
-        if (plan != null) {
-            printFiller(pw);
-            pw.append(String.valueOf(plan.getInitialTestNumber())).append("..").append(String.valueOf(plan.getLastTestNumber()));
-            if (plan.getSkip() != null) {
-                pw.append(" skip ");
-                pw.append(plan.getSkip().getReason());
-            }
-            if (plan.getComment() != null) {
-                pw.append(' ');
-                this.printComment(pw, plan.getComment());
-            }
-            printDiagnostic(pw, plan);
-            pw.append(LINE_SEPARATOR);
-        } else {
-            if (options.isAllowEmptyTestPlan() == Boolean.FALSE) {
-                throw new RepresenterException("Missing required TAP Plan");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,16 +143,7 @@ public class Tap13Representer implements Representer {
      * @param header Header
      */
     protected void printHeader(PrintWriter pw, Header header) {
-        if (header != null) {
-            printFiller(pw);
-            pw.append("TAP version ").append(String.valueOf(header.getVersion()));
-            if (header.getComment() != null) {
-                pw.append(' ');
-                this.printComment(pw, header.getComment());
-            }
-            printDiagnostic(pw, header);
-            pw.append(LINE_SEPARATOR);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,7 +151,7 @@ public class Tap13Representer implements Representer {
      * @param comment Comment
      */
     protected void printComment(PrintWriter pw, Comment comment) {
-        pw.append("# ").append(comment.getText());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,16 +161,7 @@ public class Tap13Representer implements Representer {
      * @param tapElement TAP element
      */
     protected void printDiagnostic(PrintWriter pw, TapElement tapElement) {
-        if (this.yaml != null) {
-            Map<String, Object> diagnostic = tapElement.getDiagnostic();
-            if (diagnostic != null && !diagnostic.isEmpty()) {
-                String diagnosticText = yaml.dump(diagnostic);
-                diagnosticText = diagnosticText.replaceAll("((?m)^)", "  ");
-                pw.append(LINE_SEPARATOR);
-                printFiller(pw);
-                pw.append(diagnosticText);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,11 +170,6 @@ public class Tap13Representer implements Representer {
      * @param pw Print Writer
      */
     protected void printFiller(PrintWriter pw) {
-        if (this.options.getIndent() > 0) {
-            for (int i = 0; i < options.getIndent(); i++) {
-                pw.append(' ');
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
